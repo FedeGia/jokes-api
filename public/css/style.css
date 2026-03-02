@@ -1,0 +1,268 @@
+@import url("https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap");
+
+/* 1. Use a more-intuitive box-sizing model */
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+/* 2. Remove default margin */
+* {
+	margin: 0;
+}
+
+/* 3. Enable keyword animations */
+@media (prefers-reduced-motion: no-preference) {
+	html {
+		interpolate-size: allow-keywords;
+	}
+}
+
+body {
+	/* 4. Add accessible line-height */
+	line-height: 1.5;
+	/* 5. Improve text rendering */
+	-webkit-font-smoothing: antialiased;
+}
+
+/* 6. Improve media defaults */
+img,
+picture,
+video,
+canvas,
+svg {
+	display: block;
+	max-width: 100%;
+}
+
+/* 7. Inherit fonts for form controls */
+input,
+button,
+textarea,
+select {
+	font: inherit;
+}
+
+/* 8. Avoid text overflows */
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	overflow-wrap: break-word;
+}
+
+/* 9. Improve line wrapping */
+p {
+	text-wrap: pretty;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	text-wrap: balance;
+}
+
+/*
+  10. Create a root stacking context
+*/
+#root,
+#__next {
+	isolation: isolate;
+}
+
+* {
+	--accent-color: rgba(68, 188, 209, 1);
+	--accent-color--light: rgba(68, 188, 209, 0.35);
+	--rounded-corners: 30px;
+	--max-width: 810px;
+	--primary-color: #f2f2f2;
+}
+
+body {
+	font-family: Roboto, sans-serif;
+}
+
+.main-container {
+	align-items: center;
+	background-color: var(--primary-color);
+	display: flex;
+	flex-direction: column;
+	gap: 2rem;
+	height: 100%;
+	padding: 2rem 0.5rem 2rem 0.5rem;
+}
+
+.title {
+	background-color: #fff;
+	border: 2px solid var(--accent-color);
+	border-radius: var(--rounded-corners);
+	font-size: 2.5rem;
+	padding: 1.5rem 1rem;
+	text-align: center;
+	text-transform: uppercase;
+	width: 500px;
+	max-width: 100%;
+}
+
+.jokes-form {
+	background-color: #fff;
+	border-radius: var(--rounded-corners);
+	display: grid;
+	gap: 2em;
+	max-width: var(--max-width);
+	padding: 2em;
+	width: 100%;
+}
+
+.checkboxes-fieldset {
+	legend {
+		font-size: 1.8rem;
+	}
+	border: 2px solid var(--accent-color);
+	padding: 2em 0.5em;
+}
+
+.checkboxes-layout {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 2em;
+}
+
+.checkbox {
+	align-items: center;
+	display: flex;
+	font-size: 1.3rem;
+	gap: 0.5em;
+
+	input {
+		appearance: none;
+		background-color: #fff;
+		border: 0.15em solid currentColor;
+		border-radius: 0.15em;
+		color: currentColor;
+		display: grid;
+		font-size: 2.4rem;
+		height: 1.15em;
+		margin: 0;
+		place-content: center;
+		width: 1.15em;
+
+		&::before {
+			box-shadow: inset 1em 1em var(--accent-color);
+			content: "";
+			height: 0.65em;
+			transform: scale(0);
+			transition: 120ms transform ease-in-out;
+			width: 0.65em;
+		}
+		&:checked::before {
+			transform: scale(1);
+		}
+	}
+}
+
+.jokes-form__submit {
+	background-color: var(--accent-color);
+	border: none;
+	border-radius: var(--rounded-corners);
+	color: #fff;
+	font-size: 1.6rem;
+	font-weight: 700;
+	justify-self: center;
+	letter-spacing: 1.6px;
+	max-width: 500px;
+	padding: 0.8em 1em;
+	text-shadow: 0.5px 0.5px 0 rgba(0, 0, 0, 0.8);
+	width: 100%;
+}
+
+.jokes-container {
+	align-items: center;
+	background-color: var(--accent-color--light);
+	border-radius: var(--rounded-corners);
+	max-width: var(--max-width);
+	padding: 4rem 0.4rem 4rem 0.4rem;
+	width: 100%;
+}
+
+.jokes {
+	align-items: left;
+	display: flex;
+	flex-direction: column;
+	gap: 4.5rem;
+	margin: 0 auto;
+	max-width: 600px;
+	width: 100%;
+}
+
+.joke {
+	background-color: #fff;
+	border-radius: var(--rounded-corners);
+	padding: 15% 10%;
+
+	.joke__number {
+		font-size: 1.3rem;
+		text-transform: capitalize;
+		text-decoration: underline var(--accent-color);
+		padding-bottom: 2em;
+	}
+
+	.joke__body {
+		display: grid;
+		font-size: 1.5rem;
+		gap: 3.5rem;
+		grid-template-rows: 1fr 0;
+		overflow: hidden;
+		text-align: center;
+		transition: grid-template-rows 0.15s ease-in;
+	}
+
+	.joke__toggle-btn {
+		background-color: var(--accent-color);
+		border: none;
+		border-radius: var(--rounded-corners);
+		display: block;
+		margin: 0 auto;
+		max-width: 300px;
+		padding: 1em 2em;
+		width: 100%;
+
+		.icon {
+			color: #fff;
+			font-size: 1.75rem;
+			text-shadow: 0 0 2px rgba(0, 0, 0, 0.6);
+		}
+	}
+
+	&.is-active .joke__toggle-btn {
+		transform: rotate(180deg);
+	}
+
+	&.is-active .joke__body {
+		grid-template-rows: 1fr 1fr;
+		padding-bottom: 2rem;
+	}
+}
+
+@media screen and (min-width: 395px) {
+	.checkboxes-fieldset {
+		legend {
+			font-size: 2.5rem;
+		}
+	}
+
+	.checkbox {
+		font-size: 2rem;
+	}
+
+	.jokes-form__submit {
+		font-size: 2.2rem;
+	}
+}

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta
+			name="viewport"
+			content="width=device-width, initial-scale=1.0"
+		/>
+		<title>Jokes</title>
+		<link
+			rel="stylesheet"
+			href="/css/style.css"
+		/>
+	</head>
+	<body>
+		<main>
+			<div class="main-container">
+				<h1 class="title">jokes api project</h1>
+				<form
+					action="get-joke"
+					method="post"
+					class="jokes-form"
+					name="jokesForm"
+				>
+					<fieldset class="checkboxes-fieldset">
+						<legend>Categories:</legend>
+						<div class="checkboxes-layout">
+							<label class="checkbox"
+								><input
+									type="checkbox"
+									name="misc"
+									id="misc"
+								/>Misc</label
+							>
+							<label class="checkbox"
+								><input
+									type="checkbox"
+									name="programming"
+									id="programming"
+								/>Programming</label
+							>
+							<label class="checkbox"
+								><input
+									type="checkbox"
+									name="pun"
+									id="pun"
+								/>Pun</label
+							>
+							<label class="checkbox"
+								><input
+									type="checkbox"
+									name="spooky"
+									id="spooky"
+								/>Spooky</label
+							>
+							<label class="checkbox"
+								><input
+									type="checkbox"
+									name="christmas"
+									id="christmas"
+								/>Christmas</label
+							>
+						</div>
+					</fieldset>
+					<button
+						class="jokes-form__submit"
+						type="submit"
+					>
+						Get Joke
+					</button>
+				</form>
+				<div class="jokes-container">
+					<div
+						id="jokesParent"
+						class="jokes"
+					>
+						<article class="joke">
+							<h2 class="joke__number">joke n.000</h2>
+							<div class="joke__body">
+								<p class="joke__setup">
+									how many light bulbs does it take to screw a
+									person
+								</p>
+								<p class="joke__delivery">
+									0, we are screwed by default
+								</p>
+							</div>
+							<button
+								class="joke__toggle-btn"
+								aria-expanded="false"
+							>
+								<span class="icon">▼</span>
+							</button>
+						</article>
+						<%- include("joke-chunk.ejs") %>
+					</div>
+				</div>
+			</div>
+		</main>
+		<script
+			type="module"
+			src="/js/main.js"
+		></script>
+	</body>
+</html>

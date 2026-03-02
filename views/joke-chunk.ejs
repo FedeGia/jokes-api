@@ -1,0 +1,32 @@
+<% if(content.type === "single") { %>
+<article
+	id="joke-<%= content.id %>"
+	class="joke"
+>
+	<h2 class="joke__number">joke n.<%= content.id %></h2>
+	<div class="joke__body">
+		<p class="joke__setup"><%= content.joke %></p>
+	</div>
+</article>
+<% }else if(content.type === "twopart") {%>
+<article
+	id="joke-<%= content.id %>"
+	class="joke"
+>
+	<h2 class="joke__number">joke n.<%= content.id %></h2>
+	<div class="joke__body">
+		<p class="joke__setup"><%= content.setup %></p>
+		<p class="joke__delivery"><%= content.delivery %></p>
+	</div>
+	<button
+		class="joke__toggle-btn"
+		aria-expanded="false"
+	>
+		<span class="icon">▼</span>
+	</button>
+</article>
+<% } else {%>
+<article class="joke">
+	<h2 class="joke__number"><%= content %></h2>
+</article>
+<% } %>
