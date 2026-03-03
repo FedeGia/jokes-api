@@ -1,4 +1,4 @@
-const jokes = document.querySelector("#jokes");
+const jokes = document.querySelector("#jokesParent");
 const jokesForm = document.forms.jokesForm;
 
 jokes.addEventListener("click", (e) => {
@@ -13,6 +13,7 @@ jokesForm.addEventListener("submit", async (e) => {
 	e.preventDefault();
 
 	const form = e.target;
+
 	const checkboxes = form.querySelectorAll(
 		'input[type="checkbox"]:checked',
 	);
@@ -36,16 +37,16 @@ async function fetchJoke(options) {
 			},
 			body: JSON.stringify(options),
 		});
-		console.log(response);
+
 		if (!response.ok) {
 			throw new Error(`Response status: ${response.status}`);
 		}
 
 		const result = await response.text();
-
 		console.log(result);
+		return result;
 	} catch (error) {
-		console.log(error);
+		return error;
 	}
 }
 

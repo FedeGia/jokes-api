@@ -29,22 +29,22 @@ app.get("/", async (req, res) => {
 });
 
 app.post("/get-joke", async (req, res) => {
-	const choices = req.body;
-	const categoriesChosen = jokesCategories.filter((category) =>
-		choices.includes(category.toLowerCase()),
+	const choice = req.body;
+	const categoryChosen = jokesCategories.filter((category) =>
+		choice.includes(category.toLowerCase()),
 	);
 
-	if (categoriesChosen.length === 0) {
-		categoriesChosen.push("any");
+	if (categoryChosen.length === 0) {
+		categoryChosen.push("any");
 	}
 
 	try {
 		const result = await axios.get(
-			jokesBaseURL + categoriesChosen.toString() + "?safe-mode",
+			jokesBaseURL + categoryChosen.toString() + "?safe-mode",
 		);
 		const joke = result.data;
 
-		res.send("joke-chunk.ejs", { content: joke });
+		res.send({ content: joke });
 	} catch (error) {
 		res.send("joke-chunk.ejs", { content: error.message });
 	}
